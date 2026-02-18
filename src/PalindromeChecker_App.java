@@ -1,3 +1,5 @@
+import java.util.Stack;
+
 public class PalindromeChecker_App {
     private static final String APP_NAME = "Palindrome Checker App";
     private static final String APP_VERSION = "Version 1.0";
@@ -5,33 +7,30 @@ public class PalindromeChecker_App {
 
     public static void main(String[] args) {
 
+        // Declare and initialize the input string
+        String input = "noon";
 
-        String input = "radar";
+        // Create a Stack to store characters
+        Stack<Character> stack = new Stack<>();
 
+        // Push each character of the string into the stack
+        for (char c : input.toCharArray()) {
+            stack.push(c);
+        }
 
-        char[] chars = input.toCharArray();
-
-
-        int start = 0;
-
-
-        int end = chars.length - 1;
-
+        // Assume palindrome initially
         boolean isPalindrome = true;
 
+        // Iterate again through original string and compare with popped characters
+        for (char c : input.toCharArray()) {
 
-        while (start < end) {
-
-            if (chars[start] != chars[end]) {
+            if (c != stack.pop()) {
                 isPalindrome = false;
                 break;
             }
-
-            start++;
-            end--;
         }
 
-
+        // Display result
         System.out.println("Input : " + input);
         System.out.println("Is Palindrome? : " + isPalindrome);
     }
